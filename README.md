@@ -44,6 +44,7 @@ automationintesting/
 │   │   ├── home.spec.ts
 │   │   ├── contact.spec.ts
 │   │   └── admin.spec.ts
+│   │   └── rooms.spec.ts
 │   └── api/                        # Testes de API (15 testes)
 │       ├── auth.api.spec.ts
 │       ├── booking.api.spec.ts
