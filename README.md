@@ -116,7 +116,7 @@ Este fluxo humano + IA reduz em média 70% do tempo de scaffolding inicial, mant
 
 ## ⚙️ CI/CD — GitHub Actions
 
-O workflow em `.github/workflows/playwright.yml` executa automaticamente em **push** e **pull_request** para as branches `main` e `develop`.
+O workflow em `.github/workflows/playwright.yml` executa automaticamente em **push** e **pull_request** para as branches `master` e `develop`.
 
 ### Etapas do pipeline:
 
