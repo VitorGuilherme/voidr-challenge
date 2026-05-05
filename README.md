@@ -11,7 +11,7 @@ O objetivo deste projeto é validar de forma automatizada os principais fluxos d
 - **Testes E2E (UI):** validam navegação, formulários e comportamento visual da aplicação via browser real.
 - **Testes de API:** validam contratos, status codes, schemas de resposta e cenários negativos nos endpoints REST.
 
-**Total de testes: 30 (15 E2E + 15 API)**
+**Total de testes: 30 (13 E2E + 13 API)**
 
 ---
 
@@ -40,12 +40,12 @@ automationintesting/
 │   └── BookingPage.ts
 │
 ├── tests/
-│   ├── e2e/                        # Testes de interface (15 testes)
+│   ├── e2e/                        # Testes de interface
 │   │   ├── home.spec.ts
 │   │   ├── contact.spec.ts
 │   │   └── admin.spec.ts
 │   │   └── rooms.spec.ts
-│   └── api/                        # Testes de API (15 testes)
+│   └── api/                        # Testes de API
 │       ├── auth.api.spec.ts
 │       ├── booking.api.spec.ts
 │       ├── room.api.spec.ts
@@ -96,7 +96,7 @@ O processo seguiu estas etapas:
 
 1. **Análise de domínio com GPT-4o:** mapeamento dos endpoints disponíveis na API (`/api/booking`, `/api/room`, `/api/message`, `/api/auth`) e identificação dos fluxos críticos da UI via navegação assistida.
 
-2. **Definição de arquitetura com Claude:** a partir do contexto de domínio levantado pelo GPT, o Claude recebeu um prompt estruturado com restrições claras (POM, AAA, TypeScript, 15+15 testes) e gerou a estrutura completa do projeto com raciocínio justificado para cada decisão arquitetural.
+2. **Definição de arquitetura com Claude:** a partir do contexto de domínio levantado pelo GPT, o Claude recebeu um prompt estruturado com restrições claras (POM, AAA, TypeScript) e gerou a estrutura completa do projeto com raciocínio justificado para cada decisão arquitetural.
 
 3. **Refinamento iterativo:** ajustes nos schemas AJV, tipagem das interfaces TypeScript e edge cases nos testes negativos foram realizados em rodadas adicionais de prompts específicos, tratando cada módulo como unidade de contexto separada para evitar degradação da qualidade.
 
