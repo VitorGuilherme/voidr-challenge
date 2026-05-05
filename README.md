@@ -4,6 +4,14 @@ Projeto de automação de testes para [automationintesting.online](https://autom
 
 ---
 
+## 📄 Test Plan
+
+O test plan completo do projeto está disponível no link abaixo, cobrindo todos os casos de teste E2E e API, bugs encontrados e escopo de cobertura:
+
+👉 [Acessar Test Plan](https://drive.google.com/file/d/1C8yiSDQHpZGp6QXs4hd_haA7wgmIeNua/view?usp=drive_link)
+
+---
+
 ## 📋 Visão Geral
 
 O objetivo deste projeto é validar de forma automatizada os principais fluxos de usuário e contratos de API da plataforma Restful Booker. A estratégia de testes adota duas camadas distintas:
@@ -11,7 +19,7 @@ O objetivo deste projeto é validar de forma automatizada os principais fluxos d
 - **Testes E2E (UI):** validam navegação, formulários e comportamento visual da aplicação via browser real.
 - **Testes de API:** validam contratos, status codes, schemas de resposta e cenários negativos nos endpoints REST.
 
-**Total de testes: 30 (13 E2E + 13 API)**
+**Total de testes: 26 (13 E2E + 13 API)**
 
 ---
 
@@ -43,7 +51,7 @@ automationintesting/
 │   ├── e2e/                        # Testes de interface
 │   │   ├── home.spec.ts
 │   │   ├── contact.spec.ts
-│   │   └── admin.spec.ts
+│   │   ├── admin.spec.ts
 │   │   └── rooms.spec.ts
 │   └── api/                        # Testes de API
 │       ├── auth.api.spec.ts
@@ -170,19 +178,44 @@ npx playwright test tests/api/booking.api.spec.ts
 
 ---
 
-## 💼 Business Case — Questões Relevantes
+## 🐛 Bugs Encontrados
 
-### 1. O que acontece se o envio de mensagem falhar silenciosamente?
+### BUG-001 — Reserva de quartos retorna erro 409 intermitentemente e quebra a aplicação
 
-A API retorna 201, mas não há mecanismo visível de feedback de erro na UI caso o backend esteja degradado. **Recomendação:** implementar testes de timeout e mockar falhas de rede para validar que o usuário recebe feedback adequado em cenários de falha parcial.
+**Severidade:** Alta  
+**Área:** Fluxo de reserva (UI + API)
 
-### 2. Existe rate limiting no formulário de contato?
+**Descrição:**  
+Ao tentar reservar qualquer quarto, a aplicação pode exibir uma tela de erro completa ("This page couldn't load") e a requisição `POST /api/booking` retornar **HTTP 409 Conflict**. O comportamento é intermitente e não está restrito a um quarto específico — foi observado no **Suite Room**, no **Double Room** e em outros quartos disponíveis. Nenhuma confirmação de reserva é exibida ao usuário quando o erro ocorre.
 
-Nos testes exploratórios, múltiplos envios consecutivos foram aceitos sem restrição. Isso abre espaço para spam e abuso. **Recomendação:** levantar com o time de produto se existe (ou deve existir) throttling por IP, e cobrir esse comportamento com testes de carga leve.
+**Passos para reproduzir:**
+1. Acessar a página inicial em [automationintesting.online](https://automationintesting.online)
+2. Localizar qualquer card de quarto disponível
+3. Clicar em **Book** e selecionar datas disponíveis
+4. Preencher os dados do hóspede e confirmar
+5. Repetir com diferentes quartos — o erro 409 pode ocorrer em qualquer um deles
 
-### 3. Como versionar e monitorar mudanças no contrato da API?
+**Resultado esperado:** Modal "Booking Confirmed" exibido com as datas da reserva.  
+**Resultado obtido:** Tela de erro no browser + resposta `409 Conflict` na requisição `booking` (Network tab).
 
-Atualmente os schemas AJV são mantidos manualmente em `utils/schemas/api-schemas.ts`. Se a API mudar sem aviso, os testes de schema vão pegar — mas o ciclo de correção é reativo. **Recomendação:** integrar geração automática de schemas a partir de uma spec OpenAPI (se disponível), ou adicionar um step de contract diffing no CI para detectar mudanças antes do merge.
+**Observação:** O 409 indica conflito de reserva nas datas selecionadas, sugerindo que o backend não exibe adequadamente a disponibilidade real antes de permitir o envio do formulário, ou que o estado de disponibilidade não é atualizado corretamente no lado do cliente.
+
+---
+
+### BUG-002 — Link "Amenities" na navegação não direciona para nenhuma página
+
+**Severidade:** Média  
+**Área:** Navegação (UI)
+
+**Descrição:**  
+O item **Amenities** presente na barra de navegação não executa nenhuma ação ao ser clicado. Nenhum redirecionamento ocorre, nenhuma âncora é ativada e nenhuma seção da página é exibida.
+
+**Passos para reproduzir:**
+1. Acessar qualquer página do site
+2. Clicar no link **Amenities** na barra de navegação
+
+**Resultado esperado:** Usuário é direcionado para a seção ou página de amenidades.  
+**Resultado obtido:** Nenhuma ação — o usuário permanece na mesma posição da página.
 
 ---
 
@@ -193,3 +226,6 @@ Atualmente os schemas AJV são mantidos manualmente em `utils/schemas/api-schema
 - Integração com Allure Reports para histórico de resultados
 - Testes de acessibilidade com `@axe-core/playwright`
 - Tagging de testes (`@smoke`, `@regression`) para execução seletiva
+- Testes de timeout e mock de falhas de rede para validar feedback ao usuário em falhas silenciosas do backend
+- Cobertura de rate limiting no formulário de contato (múltiplos envios consecutivos são aceitos sem restrição)
+- Contract diffing automático no CI a partir de uma spec OpenAPI, reduzindo a manutenção manual dos schemas AJV

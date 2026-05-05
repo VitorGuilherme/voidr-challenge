@@ -16,6 +16,9 @@ export class BookingPage {
   readonly phoneInput: Locator;
   readonly bookConfirmButton: Locator;
   readonly bookingSuccessMessage: Locator;
+  readonly bookingConfirmationText: Locator;
+  readonly bookingConfirmationDates: Locator;
+  readonly returnHomeButton: Locator;
   readonly bookingErrorMessages: Locator;
   readonly closeModalButton: Locator;
 
@@ -33,6 +36,9 @@ export class BookingPage {
     this.phoneInput = page.locator(".hotel-room-booking input").nth(3);
     this.bookConfirmButton = page.getByRole("button", { name: "Book" });
     this.bookingSuccessMessage = page.locator(".booking-confirmation h3");
+    this.bookingConfirmationText = page.locator(".booking-confirmation p").first();
+    this.bookingConfirmationDates = page.locator(".booking-confirmation p strong");
+    this.returnHomeButton = page.getByRole("button", { name: "Return home" });
     this.bookingErrorMessages = page.locator(".alert.alert-danger p");
     this.closeModalButton = page.locator(".hotel-room-booking .btn-outline-danger");
   }
